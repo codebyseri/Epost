@@ -1,0 +1,1095 @@
+/* ==========================================================================
+   서브1 내 우편함
+   - Desktop : 1280px 이상 (피그마 '택배/서브1(내우편함)_데스크탑')
+   - Tablet  : 768px ~ 1279px (피그마 '택배/서브1_태블릿')
+   - Mobile  : 767px 이하 (피그마 '택배/서브1_모바일', '모바일2p')
+   ========================================================================== */
+
+:root {
+  --color-pink: #ff808c;
+  --color-line: #bea6a0;
+}
+
+/* ---------- 모바일 전용 헤더 요소 (데스크탑에서는 숨김) ---------- */
+.sub-header__page-title,
+.sub-header__setting {
+  display: none;
+}
+
+/* ---------- 레이아웃 ---------- */
+.mailbox {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "title content"
+    "nav   content";
+  column-gap: 42px;
+  padding: 50px 0 120px;
+}
+
+.mailbox__title {
+  grid-area: title;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-pink);
+}
+
+.mailbox__content {
+  grid-area: content;
+  min-width: 0;
+}
+
+.mailbox em {
+  font-style: normal;
+  color: var(--color-primary-strong);
+}
+
+/* ---------- 왼쪽 메뉴 ---------- */
+.mailbox-nav {
+  grid-area: nav;
+  margin-top: 46px;
+}
+
+.mailbox-nav__group + .mailbox-nav__group {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 0;
+}
+
+.mailbox-nav__group + .mailbox-nav__group::before {
+  content: "";
+  display: block;
+  width: 80px;
+  margin: -22px 0 22px;
+  border-top: 1px solid var(--color-pink);
+}
+
+.mailbox-nav__title {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-pink);
+}
+
+.mailbox-nav a {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 2;
+  transition: color 160ms ease;
+}
+
+.mailbox-nav a:hover,
+.mailbox-nav a:focus-visible {
+  color: var(--color-primary-strong);
+  text-decoration: underline;
+}
+
+.mailbox-nav a i,
+.mailbox-nav__logout {
+  display: none;
+}
+
+/* ---------- 프로필 ---------- */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 180px;
+  padding: 28px 40px 28px 32px;
+  background-color: #fff;
+  border: 1px solid var(--color-pink);
+  border-radius: 16px;
+}
+
+.profile__user {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.profile__avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  font-size: 46px;
+  color: #fff;
+  background: linear-gradient(180deg, #f17020 0%, #ff6666 100%);
+  border-radius: 50%;
+}
+
+.profile__avatar i {
+  transform: translateY(6px);
+}
+
+.profile__name {
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.profile__name strong {
+  font-weight: 600;
+}
+
+.profile__grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 14px;
+}
+
+.profile__grades a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile__grade-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 17px;
+  color: #f17020;
+  border: 1.5px solid #f9b38a;
+  border-radius: 50%;
+}
+
+.profile__grade-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.profile__grade-text small {
+  font-size: 12px;
+}
+
+.profile__grade-text b {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary-strong);
+}
+
+.profile__arrow {
+  align-self: flex-end;
+  margin-bottom: 4px;
+  font-size: 10px;
+  color: var(--color-pink);
+}
+
+.profile__grades a:hover b {
+  text-decoration: underline;
+}
+
+/* 포인트·쿠폰·페이 */
+.wallet {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(150px, auto));
+  grid-template-areas:
+    "point point"
+    "coupon pay";
+  gap: 24px 0;
+  padding-left: 32px;
+  border-left: 1px solid var(--color-line);
+}
+
+.wallet__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+.wallet__item:nth-child(1) {
+  grid-area: point;
+  max-width: 260px;
+}
+
+.wallet__item:nth-child(2) {
+  grid-area: coupon;
+}
+
+.wallet__item:nth-child(3) {
+  grid-area: pay;
+  border-left: 1px solid var(--color-line);
+}
+
+.wallet dd {
+  color: var(--color-primary-strong);
+  white-space: nowrap;
+}
+
+.wallet dd a {
+  font-size: 20px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wallet dd small {
+  margin-left: 1px;
+  font-size: 14px;
+}
+
+.wallet__item--mobile {
+  display: none;
+}
+
+/* ---------- 배송 현황 ---------- */
+.delivery {
+  margin-top: 46px;
+}
+
+.mailbox__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mailbox__heading h2,
+.board__title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.delivery__title-mobile,
+.mailbox__more {
+  display: none;
+}
+
+.delivery__status {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 120px;
+  background-color: var(--color-surface-soft);
+  border-top: 1px solid var(--color-line);
+}
+
+.delivery__status a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  font-size: 18px;
+  transition: background-color 160ms ease;
+}
+
+.delivery__status a:hover,
+.delivery__status a:focus-visible {
+  background-color: #ffeae2;
+}
+
+.delivery__status strong {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-primary-strong);
+}
+
+.delivery__status strong::before,
+.delivery__status strong::after {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--color-text);
+  vertical-align: 2px;
+}
+
+.delivery__status strong::before {
+  content: "(";
+  margin-right: 20px;
+}
+
+.delivery__status strong::after {
+  content: ")";
+  margin-left: 20px;
+}
+
+/* ---------- 최근 배송 카드 ---------- */
+.parcel {
+  margin-top: 50px;
+  padding: 20px 28px 28px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.parcel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.parcel__head time {
+  margin-left: 22px;
+}
+
+.parcel__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.parcel__count {
+  margin-right: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.parcel__nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  transition: background-color 160ms ease;
+}
+
+.parcel__nav button:hover {
+  background-color: var(--color-surface-soft);
+}
+
+.parcel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+
+.parcel__info {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-content: start;
+  row-gap: 8px;
+  padding: 22px 40px 22px 12px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.parcel__state {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 12px;
+  font-size: 20px;
+}
+
+.parcel__state strong {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.parcel__state strong::after {
+  content: "•";
+  margin-left: 14px;
+  font-size: 16px;
+  vertical-align: 4px;
+}
+
+.parcel__menu {
+  position: absolute;
+  top: 26px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  border-radius: 50%;
+}
+
+.parcel__menu:hover {
+  background-color: var(--color-surface-soft);
+}
+
+.parcel__icon {
+  grid-row: 2 / span 3;
+  align-self: start;
+  justify-self: center;
+  margin-top: 10px;
+  font-size: 56px;
+  color: #f15b3a;
+}
+
+.parcel__info > p:not(.parcel__state) {
+  grid-column: 2;
+}
+
+.parcel__item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 22px;
+  color: #f17020;
+  border: 1px solid #f17020;
+  border-radius: 8px;
+}
+
+.badge--wait {
+  color: var(--color-text-muted);
+  border-color: var(--color-line);
+}
+
+.parcel__actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 28px;
+  border-left: 1px solid var(--color-line);
+}
+
+.parcel__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  font-size: 18px;
+  border: 1px solid #f17020;
+  border-radius: 12px;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.parcel__button:hover,
+.parcel__button:focus-visible {
+  background-color: var(--color-surface-soft);
+}
+
+.parcel__button--primary {
+  color: #fff;
+  background-color: #f17020;
+}
+
+.parcel__button--primary:hover,
+.parcel__button--primary:focus-visible {
+  background-color: #dd5f12;
+}
+
+/* ---------- 모바일 이벤트 배너 ---------- */
+.mailbox-promo {
+  display: none;
+}
+
+/* ---------- 결제 / 서류 ---------- */
+.mailbox__boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
+  margin-top: 80px;
+}
+
+.board__title {
+  margin-bottom: 16px;
+}
+
+.board__list {
+  padding: 4px 30px 20px;
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.board--soft .board__list {
+  background-color: var(--color-surface-soft);
+}
+
+.board__list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  margin-top: 18px;
+  font-size: 18px;
+  border-bottom: 1px dashed var(--color-pink);
+}
+
+.board--soft .board__list li > span::before {
+  content: "•";
+  margin: 0 10px 0 8px;
+}
+
+.board__list em {
+  color: #ff6666;
+}
+
+.board--soft .board__list em {
+  color: var(--color-primary-strong);
+}
+
+.board__list a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board__list a:hover {
+  text-decoration: underline;
+}
+
+.board__action {
+  flex-shrink: 0;
+  color: var(--color-primary-strong);
+}
+
+.board__list time {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Tablet (768px ~ 1279px)
+   ========================================================================== */
+@media (max-width: 1279px) {
+  .mailbox {
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 28px;
+    padding: 36px 20px 100px;
+  }
+
+  .mailbox__title {
+    font-size: 32px;
+  }
+
+  .mailbox-nav {
+    margin-top: 36px;
+  }
+
+  .mailbox-nav__title {
+    font-size: 16px;
+  }
+
+  .profile {
+    padding: 22px 24px;
+  }
+
+  .profile__user {
+    gap: 20px;
+  }
+
+  .profile__name {
+    font-size: 24px;
+  }
+
+  .profile__grades {
+    gap: 8px 16px;
+  }
+
+  .wallet {
+    grid-template-columns: auto;
+    grid-template-areas:
+      "point"
+      "coupon"
+      "pay";
+    gap: 14px;
+    padding-left: 24px;
+  }
+
+  .wallet__item,
+  .wallet__item:nth-child(1) {
+    max-width: none;
+    padding: 0;
+  }
+
+  .wallet__item:nth-child(3) {
+    border-left: 0;
+  }
+
+  .wallet__item {
+    gap: 32px;
+  }
+
+  .mailbox__heading h2,
+  .board__title {
+    font-size: 20px;
+  }
+
+  .delivery__status a {
+    font-size: 16px;
+  }
+
+  .parcel {
+    padding: 18px 18px 22px;
+  }
+
+  .parcel__head {
+    font-size: 18px;
+  }
+
+  .parcel__body {
+    grid-template-columns: minmax(0, 1fr) 160px;
+  }
+
+  .parcel__info {
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding: 18px 36px 18px 6px;
+    font-size: 14px;
+  }
+
+  .parcel__state {
+    font-size: 15px;
+  }
+
+  .parcel__state strong {
+    font-size: 18px;
+  }
+
+  .parcel__icon {
+    font-size: 40px;
+  }
+
+  .parcel__actions {
+    padding: 16px 12px;
+    gap: 10px;
+  }
+
+  .parcel__button {
+    height: 40px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .mailbox__boards {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    margin-top: 60px;
+  }
+
+  .board__list li {
+    font-size: 16px;
+  }
+}
+
+/* 좁은 태블릿 (768px ~ 1023px): 프로필·배송 카드 세로 배치 */
+@media (max-width: 1023px) {
+  .mailbox {
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .profile {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wallet {
+    grid-template-columns: repeat(3, auto);
+    grid-template-areas: "point coupon pay";
+    justify-content: start;
+    gap: 0;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
+
+  .wallet__item,
+  .wallet__item:nth-child(1) {
+    padding: 0 16px;
+  }
+
+  .wallet__item:first-child {
+    padding-left: 0;
+  }
+
+  .wallet__item + .wallet__item {
+    border-left: 1px solid var(--color-line);
+  }
+
+  .wallet__item {
+    gap: 12px;
+  }
+
+  .parcel__body {
+    grid-template-columns: 1fr;
+  }
+
+  .parcel__actions {
+    flex-direction: row;
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
+
+  .parcel__button {
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
+   Mobile (767px 이하)
+   ========================================================================== */
+@media (max-width: 767px) {
+  /* 헤더: 로고 대신 페이지 제목 + 설정 */
+  .page-mailbox .sub-header__logo {
+    display: none;
+  }
+
+  .sub-header__page-title {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: #f15b3a;
+  }
+
+  .sub-header__setting {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    color: #f15b3a;
+    transform: translateY(-50%);
+  }
+
+  .mailbox {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 20px 0;
+  }
+
+  .mailbox__content {
+    order: 1;
+  }
+
+  .mailbox-nav {
+    order: 2;
+  }
+
+  .mailbox__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* 프로필 */
+  .profile {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .profile__user {
+    align-items: center;
+    gap: 22px;
+    padding-left: 8px;
+  }
+
+  .profile__avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 42px;
+  }
+
+  .profile__name {
+    font-size: 20px;
+  }
+
+  .profile__name::after {
+    content: "\f054";
+    margin-left: 6px;
+    font-family: "Font Awesome 7 Free";
+    font-size: 11px;
+    font-weight: 900;
+    vertical-align: 3px;
+  }
+
+  .profile__grades {
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  .profile__grade-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+    border-width: 1px;
+  }
+
+  .profile__grade-text small {
+    display: none;
+  }
+
+  .profile__grade-text b {
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .profile__arrow {
+    align-self: center;
+    margin: 0;
+  }
+
+  /* 숫자 6칸 (3 + 2) */
+  .wallet {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-areas: none;
+    gap: 0;
+    margin-top: 18px;
+    padding: 0;
+    border: 1px solid #f6c7c4;
+    border-left: 1px solid #f6c7c4;
+  }
+
+  .wallet__item,
+  .wallet__item:nth-child(1),
+  .wallet__item:nth-child(2),
+  .wallet__item:nth-child(3) {
+    grid-area: auto;
+    grid-column: span 2;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    max-width: none;
+    padding: 10px 4px;
+    font-size: 12px;
+    border: 0;
+    border-right: 1px solid #f6c7c4;
+    border-bottom: 1px solid #f6c7c4;
+  }
+
+  .wallet__item--mobile {
+    display: flex;
+    grid-column: span 3 !important;
+    flex-direction: row !important;
+    justify-content: center;
+    gap: 10px !important;
+    border-bottom: 0 !important;
+  }
+
+  .wallet__item:nth-child(3),
+  .wallet__item:nth-child(5) {
+    border-right: 0;
+  }
+
+  .wallet dd a {
+    font-size: 15px;
+  }
+
+  .wallet dd small {
+    font-size: 11px;
+  }
+
+  /* 배송조회 */
+  .delivery {
+    margin-top: 26px;
+  }
+
+  .mailbox__heading {
+    align-items: flex-end;
+    margin-bottom: 8px;
+  }
+
+  .delivery__title-desktop {
+    display: none;
+  }
+
+  .delivery__title-mobile {
+    display: inline;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .delivery__title-mobile small {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .mailbox__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .mailbox__more i {
+    font-size: 9px;
+  }
+
+  .delivery__status {
+    min-height: 80px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .delivery__status li {
+    position: relative;
+  }
+
+  .delivery__status li + li::before {
+    content: "\f054";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    font-family: "Font Awesome 7 Free";
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--color-line);
+    transform: translate(-50%, -80%);
+  }
+
+  .delivery__status a {
+    gap: 2px;
+    font-size: 11px;
+    border-radius: 12px;
+  }
+
+  .delivery__status strong {
+    font-size: 28px;
+    color: #f15b3a;
+  }
+
+  .delivery__status strong::before,
+  .delivery__status strong::after {
+    content: none;
+  }
+
+  /* 배송 카드·결제/서류 보드는 모바일 시안에 없음 → 위 숫자 칸으로 대체 */
+  .parcel,
+  .mailbox__boards {
+    display: none;
+  }
+
+  /* 이벤트 배너 (화면 끝까지) */
+  .mailbox-promo {
+    display: flex;
+    align-items: stretch;
+    min-height: 76px;
+    margin: 22px -20px 0;
+    background-color: #fff0b0;
+  }
+
+  .mailbox-promo > i {
+    align-self: center;
+    margin: 0 10px 0 20px;
+    font-size: 20px;
+    color: #e0a800;
+  }
+
+  .mailbox-promo__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .mailbox-promo__text small {
+    align-self: flex-end;
+    margin-right: 10px;
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .mailbox-promo__cta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #ff8a8a;
+  }
+
+  /* 메뉴: 아이콘 + 줄 목록 */
+  .mailbox-nav {
+    margin-top: 10px;
+    padding-bottom: 30px;
+  }
+
+  .mailbox-nav__group + .mailbox-nav__group {
+    margin-top: 26px;
+    padding-top: 0;
+  }
+
+  .mailbox-nav__group + .mailbox-nav__group::before {
+    content: none;
+  }
+
+  .mailbox-nav__group:first-child .mailbox-nav__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .mailbox-nav__title {
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .mailbox-nav li {
+    border-bottom: 1px solid #d9d2cf;
+  }
+
+  .mailbox-nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .mailbox-nav a i {
+    display: inline-block;
+    width: 16px;
+    font-size: 14px;
+    text-align: center;
+    color: #f15b3a;
+  }
+
+  .mailbox-nav__logout {
+    display: block;
+    margin-top: 6px;
+    border-bottom: 0 !important;
+  }
+
+  .mailbox-nav__logout a {
+    color: #f15b3a;
+  }
+}

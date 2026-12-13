@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="내 우편함 — 보낸·받을 물건의 배송 현황, 포인트와 쿠폰, 결제와 서류를 한곳에서 확인하세요."
+    />
+    <title>내 우편함 | 인터넷우체국</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="style/globals.css" />
+    <link rel="stylesheet" href="style/styleguide.css" />
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/sub.css" />
+    <link rel="stylesheet" href="style/mailbox.css" />
+    <script src="script/main.js" defer></script>
+    <script src="script/mailbox.js" defer></script>
+  </head>
+  <body class="page-sub page-mailbox">
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <header class="sub-header">
+      <div class="container sub-header__inner">
+        <a class="sub-header__back" href="./index.html" aria-label="메인으로 돌아가기">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </a>
+
+        <p class="sub-header__page-title" aria-hidden="true">내 우편함</p>
+        <a class="sub-header__setting" href="#" aria-label="내 우편함 설정">
+          <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        </a>
+
+        <a class="sub-header__logo" href="./index.html">
+          <picture>
+            <source media="(max-width: 767px)" srcset="images/logo_mark.svg" />
+            <img src="images/logo_post.png" alt="우체국 택배" width="206" height="71" />
+          </picture>
+        </a>
+
+        <nav class="sub-util" aria-label="사용자 메뉴">
+          <span class="sub-util__user"><strong>홍길동</strong> 님</span>
+          <a class="sub-util__pill" href="#logout">로그아웃</a>
+          <a class="sub-util__pill" href="#english" lang="en">English</a>
+        </nav>
+
+        <nav class="gnb" id="gnb" aria-label="주 메뉴">
+          <div class="gnb__panel-head">
+            <strong>전체 메뉴</strong>
+            <button class="gnb__close" type="button" aria-label="전체 메뉴 닫기" data-menu-close>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <ul class="gnb__list">
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">접수</a>
+              <ul class="gnb__submenu">
+                <li><a href="./reception.html">택배예약</a></li>
+                <li><a href="#">우편보내기</a></li>
+                <li><a href="#">해외보내기(EMS)</a></li>
+                <li><a href="#">간편/대량접수</a></li>
+              </ul>
+            </li>
+            <li class="gnb__item">
+              <a class="gnb__link is-current" href="#">조회</a>
+              <ul class="gnb__submenu">
+                <li><a href="#">배송조회</a></li>
+                <li><a href="./mailbox.html" aria-current="page">내 우편함</a></li>
+                <li><a href="#">우체국 찾기</a></li>
+                <li><a href="#">요금/시간</a></li>
+              </ul>
+            </li>
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">민원</a>
+              <ul class="gnb__submenu">
+                <li><a href="#">내용증명</a></li>
+                <li><a href="#">주소지 이전</a></li>
+                <li><a href="#">행정 민원</a></li>
+                <li><a href="#">증명서 발급</a></li>
+              </ul>
+            </li>
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">라이프</a>
+              <ul class="gnb__submenu">
+                <li><a href="#">알뜰폰</a></li>
+                <li><a href="#">골드바</a></li>
+                <li><a href="#">기념우표</a></li>
+                <li><a href="#">나만의 선물</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <form class="sub-search" action="#" method="get" role="search">
+          <label class="visually-hidden" for="sub-search">통합검색</label>
+          <input id="sub-search" type="search" name="q" autocomplete="off" />
+          <button type="submit" aria-label="검색">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="sub-icons">
+          <a href="./index.html#notices" aria-label="공지사항"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></a>
+          <a href="./mailbox.html" aria-label="내 우편함" aria-current="page"><i class="fa-solid fa-circle-user" aria-hidden="true"></i></a>
+          <a href="./reception.html" aria-label="방문접수 예약"><i class="fa-solid fa-box-open" aria-hidden="true"></i></a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="전체 메뉴 열기"
+          aria-controls="gnb"
+          aria-expanded="false"
+          data-menu-toggle
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="mailbox container">
+      <h1 class="mailbox__title">내 우편함</h1>
+
+      <!-- 왼쪽 메뉴 (모바일에서는 아래쪽 목록형 메뉴) -->
+      <nav class="mailbox-nav" aria-label="내 우편함 메뉴">
+        <section class="mailbox-nav__group">
+          <h2 class="mailbox-nav__title">나의 배송</h2>
+          <ul>
+            <li><a href="#"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>내가 보낸 물건</a></li>
+            <li><a href="#"><i class="fa-solid fa-box" aria-hidden="true"></i>내가 받을 물건</a></li>
+            <li><a href="#"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>취소/반품/교환 내역</a></li>
+            <li><a href="#"><i class="fa-solid fa-house" aria-hidden="true"></i>배송지 관리</a></li>
+          </ul>
+        </section>
+        <section class="mailbox-nav__group">
+          <h2 class="mailbox-nav__title">나의 지갑</h2>
+          <ul>
+            <li><a href="#"><i class="fa-solid fa-receipt" aria-hidden="true"></i>스마트 영수증</a></li>
+            <li><a href="#"><i class="fa-solid fa-credit-card" aria-hidden="true"></i>결제수단 / 우체국페이 관리</a></li>
+            <li><a href="#"><i class="fa-solid fa-won-sign" aria-hidden="true"></i>미납 요금 안내</a></li>
+            <li><a href="#"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>환불계좌 관리</a></li>
+          </ul>
+        </section>
+        <section class="mailbox-nav__group">
+          <h2 class="mailbox-nav__title">나의 활동</h2>
+          <ul>
+            <li><a href="#"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>내 증명서</a></li>
+            <li><a href="#"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i>1:1 문의</a></li>
+            <li><a href="#"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>우체국 쇼핑내역</a></li>
+          </ul>
+        </section>
+        <section class="mailbox-nav__group">
+          <h2 class="mailbox-nav__title">나의 정보</h2>
+          <ul>
+            <li><a href="#"><i class="fa-solid fa-user-pen" aria-hidden="true"></i>내 정보 수정</a></li>
+            <li><a href="#"><i class="fa-solid fa-address-book" aria-hidden="true"></i>주소록 관리</a></li>
+            <li><a href="#"><i class="fa-solid fa-bell" aria-hidden="true"></i>PUSH 알림 설정</a></li>
+            <li class="mailbox-nav__logout"><a href="#logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>로그아웃</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <div class="mailbox__content">
+        <!-- 프로필 -->
+        <section class="profile" aria-label="회원 정보">
+          <div class="profile__user">
+            <span class="profile__avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+            <div>
+              <p class="profile__name"><strong>홍길동</strong> 님</p>
+              <ul class="profile__grades">
+                <li>
+                  <a href="#">
+                    <span class="profile__grade-icon" aria-hidden="true"><i class="fa-solid fa-truck-fast"></i></span>
+                    <span class="profile__grade-text"><small>우체국 택배</small><b>GOLD 등급</b></span>
+                    <i class="fa-solid fa-chevron-right profile__arrow" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span class="profile__grade-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
+                    <span class="profile__grade-text"><small>우체국 쇼핑</small><b>플래티넘 등급</b></span>
+                    <i class="fa-solid fa-chevron-right profile__arrow" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <dl class="wallet">
+            <div class="wallet__item"><dt>우체국 포인트</dt><dd><a href="#">1,152</a><small>P</small></dd></div>
+            <div class="wallet__item"><dt>할인 쿠폰</dt><dd><a href="#">1</a><small>개</small></dd></div>
+            <div class="wallet__item"><dt>우체국 페이</dt><dd><a href="#">26,319</a><small>원</small></dd></div>
+            <div class="wallet__item wallet__item--mobile"><dt>미결제 내역</dt><dd><a href="#payments">1</a><small>건</small></dd></div>
+            <div class="wallet__item wallet__item--mobile"><dt>내 문서 보관함</dt><dd><a href="#documents">3</a><small>건</small></dd></div>
+          </dl>
+        </section>
+
+        <!-- 배송 현황 -->
+        <section class="delivery" aria-labelledby="delivery-title">
+          <div class="mailbox__heading">
+            <h2 id="delivery-title">
+              <span class="delivery__title-desktop">지금 오고 가는 물건이 <em>3</em>건 있어요 !</span>
+              <span class="delivery__title-mobile">배송조회 <small>(최근1개월)</small></span>
+            </h2>
+            <a class="mailbox__more" href="#">전체보기 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+          </div>
+          <ol class="delivery__status">
+            <li><a href="#"><strong>2</strong><span>접수완료</span></a></li>
+            <li><a href="#"><strong>1</strong><span>배송중</span></a></li>
+            <li><a href="#"><strong>0</strong><span>배달출발</span></a></li>
+            <li><a href="#"><strong>5</strong><span>배송완료</span></a></li>
+          </ol>
+        </section>
+
+        <!-- 최근 배송 카드 -->
+        <section class="parcel" aria-label="최근 1개월 배송" data-parcel>
+          <div class="parcel__head">
+            <p><span>최근 1개월</span> <time data-parcel-date>2026.03.18</time> <span data-parcel-type>접수</span></p>
+            <div class="parcel__nav">
+              <span class="parcel__count" data-parcel-count aria-live="polite">1 / 3</span>
+              <button type="button" aria-label="이전 배송" data-parcel-prev><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+              <button type="button" aria-label="다음 배송" data-parcel-next><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="parcel__body">
+            <div class="parcel__info">
+              <p class="parcel__state">
+                <strong data-parcel-state>배송중</strong>
+                <span data-parcel-eta>오늘(금) 도착 예정</span>
+              </p>
+              <button class="parcel__menu" type="button" aria-label="배송 더보기 메뉴">
+                <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+              </button>
+              <i class="parcel__icon fa-solid fa-truck-fast" aria-hidden="true" data-parcel-icon></i>
+              <p class="parcel__item">
+                <span class="badge" data-parcel-pay>결제완료</span>
+                <span data-parcel-name>[화장품] 향기로운 퍼퓸 바디워시 &amp; 로션 기프트 박스</span>
+              </p>
+              <p data-parcel-people>보내는 분 : 홍길동 → 받는 분 : 유**</p>
+              <p data-parcel-location>현재 위치 : 동서울우편집중국 (발송)</p>
+            </div>
+            <div class="parcel__actions">
+              <a class="parcel__button parcel__button--primary" href="#">실시간 위치조회</a>
+              <a class="parcel__button" href="#">영수증 확인</a>
+              <a class="parcel__button" href="#">배송지 변경/반송</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 모바일 이벤트 배너 -->
+        <a class="mailbox-promo" href="#">
+          <i class="fa-solid fa-umbrella" aria-hidden="true"></i>
+          <span class="mailbox-promo__text">
+            <small>26.01.12~04.30</small>
+            우체국에서 가입하면 네이버페이 2만원!
+          </span>
+          <span class="mailbox-promo__cta">혜택 받기 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span>
+        </a>
+
+        <div class="mailbox__boards">
+          <section class="board board--soft" id="payments" aria-labelledby="payments-title">
+            <h2 class="board__title" id="payments-title">결제가 필요한 항목이 있어요 !</h2>
+            <ul class="board__list">
+              <li>
+                <span>미결제 착불 요금이 <em>1건</em> 있습니다.</span>
+                <a class="board__action" href="#">[ 지금 결제하기 ]</a>
+              </li>
+              <li class="board__empty" aria-hidden="true"></li>
+              <li class="board__empty" aria-hidden="true"></li>
+              <li class="board__empty" aria-hidden="true"></li>
+            </ul>
+          </section>
+          <section class="board" id="documents" aria-labelledby="documents-title">
+            <h2 class="board__title" id="documents-title">사라지기 전에 서류를 확인하세요 !</h2>
+            <ul class="board__list">
+              <li><a href="#"><em>[내용증명]</em> 온라인 재발급 및 열람 기한 만료 안내</a><time datetime="2026-03-10">26.03.10</time></li>
+              <li><a href="#">기한 만료 전 <em>[우편물 접수 증명서]</em>를 확인하세요.</a><time datetime="2026-03-13">26.03.13</time></li>
+              <li><a href="#">등기번호 123456... 관련 증빙</a><time datetime="2026-03-18">26.03.18</time></li>
+              <li class="board__empty" aria-hidden="true"></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer site-footer--sub">
+      <div class="container site-footer__inner">
+        <div class="site-footer__info">
+          <nav class="policy-links" aria-label="정책 및 이용 안내">
+            <a href="#about">인터넷우체국소개</a>
+            <a href="#guide">전국 우체국 이용안내</a>
+            <a href="#terms">이용약관</a>
+            <a href="#privacy"><strong>개인정보처리방침</strong></a>
+            <a href="#accessibility">웹접근성정책</a>
+          </nav>
+          <address class="site-footer__address">
+            <strong>대표전화: 1588-1300</strong> (발신자부담, 평일 09시~18시)
+            <span class="site-footer__sep">|</span><br class="br-mobile" />
+            <strong>해외이용 82-42-609-4295</strong> (평일 09시~18시)
+          </address>
+          <p class="site-footer__copyright">Copyright(c) 2026. ePOST all rights reserved.</p>
+        </div>
+
+        <div class="site-footer__aside">
+          <div class="related-site">
+            <label class="visually-hidden" for="related-site">관련 사이트</label>
+            <div class="related-site__select">
+              <select id="related-site">
+                <option value="https://www.koreapost.go.kr/">우체국</option>
+                <option value="https://mall.epost.go.kr/">우체국쇼핑</option>
+                <option value="https://www.epostbank.go.kr/">우체국예금</option>
+              </select>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </div>
+            <button id="related-site-go" class="related-site__go" type="button">
+              이동<span class="visually-hidden"> (새 창)</span>
+            </button>
+          </div>
+          <div class="certifications">
+            <img src="images/f_img01.png" alt="ISMS-P 인증" width="50" height="50" />
+            <img src="images/f_img02.png" alt="웹 보안 인증" width="100" height="50" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 모바일 하단 탭바 -->
+    <nav class="tab-bar" aria-label="모바일 메뉴">
+      <a class="tab-bar__item" href="./index.html">
+        <i class="fa-solid fa-house" aria-hidden="true"></i><span>우체국 홈</span>
+      </a>
+      <button class="tab-bar__item" type="button" aria-controls="gnb" aria-expanded="false" data-menu-toggle>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i><span>카테고리</span>
+      </button>
+      <a class="tab-bar__item" href="./index.html#favorites">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i><span>즐겨찾기</span>
+      </a>
+      <a class="tab-bar__item is-active" href="./mailbox.html" aria-current="page">
+        <i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>내 우편함</span>
+      </a>
+    </nav>
+    <div class="menu-backdrop" data-menu-close hidden></div>
+  </body>
+</html>
