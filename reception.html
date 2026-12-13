@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="우체국 방문접수소포 예약 — 집 앞까지 우체국이 소포를 가지러 갑니다."
+    />
+    <title>방문접수소포 예약 | 인터넷우체국</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="style/globals.css" />
+    <link rel="stylesheet" href="style/styleguide.css" />
+    <link rel="stylesheet" href="style/style.css" />
+    <link rel="stylesheet" href="style/sub.css" />
+    <script src="script/main.js" defer></script>
+    <script src="script/reception.js" defer></script>
+    <!-- 주소찾기: 카카오(다음) 우편번호 서비스 -->
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
+  </head>
+  <body class="page-sub">
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <header class="sub-header">
+      <div class="container sub-header__inner">
+        <a class="sub-header__back" href="./index.html" aria-label="메인으로 돌아가기">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </a>
+
+        <a class="sub-header__logo" href="./index.html">
+          <picture>
+            <source media="(max-width: 767px)" srcset="images/logo_mark.svg" />
+            <img src="images/logo_post.png" alt="우체국 택배" width="206" height="71" />
+          </picture>
+        </a>
+
+        <nav class="sub-util" aria-label="사용자 메뉴">
+          <span class="sub-util__user"><strong>홍길동</strong> 님</span>
+          <a class="sub-util__pill" href="#logout">로그아웃</a>
+          <a class="sub-util__pill" href="#english" lang="en">English</a>
+        </nav>
+
+        <nav class="gnb" id="gnb" aria-label="주 메뉴">
+          <div class="gnb__panel-head">
+            <strong>전체 메뉴</strong>
+            <button class="gnb__close" type="button" aria-label="전체 메뉴 닫기" data-menu-close>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <ul class="gnb__list">
+            <li class="gnb__item">
+              <a class="gnb__link is-current" href="#">접수</a>
+              <ul class="gnb__submenu">
+                <li><a href="./reception.html" aria-current="page">택배예약</a></li>
+                <li><a href="#">우편보내기</a></li>
+                <li><a href="#">해외보내기(EMS)</a></li>
+                <li><a href="#">간편/대량접수</a></li>
+              </ul>
+            </li>
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">조회</a>
+              <ul class="gnb__submenu">
+                <li><a href="#">배송조회</a></li>
+                <li><a href="#">내 우편함</a></li>
+                <li><a href="#">우체국 찾기</a></li>
+                <li><a href="#">요금/시간</a></li>
+              </ul>
+            </li>
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">민원</a>
+              <ul class="gnb__submenu">
+                <li><a href="#">내용증명</a></li>
+                <li><a href="#">주소지 이전</a></li>
+                <li><a href="#">행정 민원</a></li>
+                <li><a href="#">증명서 발급</a></li>
+              </ul>
+            </li>
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">라이프</a>
+              <ul class="gnb__submenu">
+                <li><a href="#">알뜰폰</a></li>
+                <li><a href="#">골드바</a></li>
+                <li><a href="#">기념우표</a></li>
+                <li><a href="#">나만의 선물</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <form class="sub-search" action="#" method="get" role="search">
+          <label class="visually-hidden" for="sub-search">통합검색</label>
+          <input id="sub-search" type="search" name="q" autocomplete="off" />
+          <button type="submit" aria-label="검색">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <div class="sub-icons">
+          <a href="./index.html#notices" aria-label="공지사항"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></a>
+          <a href="#" aria-label="내 우편함"><i class="fa-solid fa-circle-user" aria-hidden="true"></i></a>
+          <a href="./reception.html" aria-label="방문접수 예약"><i class="fa-solid fa-box-open" aria-hidden="true"></i></a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="전체 메뉴 열기"
+          aria-controls="gnb"
+          aria-expanded="false"
+          data-menu-toggle
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="reception container">
+      <h1 class="reception__title">방문접수소포 예약</h1>
+
+      <form class="reception__form" id="reception-form" action="#" method="post" novalidate>
+        <!-- 필수 동의 -->
+        <section class="guide guide--agree" aria-labelledby="agree-label">
+          <div class="guide__head">
+            <input class="guide__check" id="agree" name="agree" type="checkbox" aria-describedby="agree-error" />
+            <label id="agree-label" for="agree">
+              <span>[필수]</span> 우편금지물품·취급제한품목 및 손해배상 안내 확인
+            </label>
+          </div>
+          <div class="guide__body guide__body--scroll" tabindex="0" role="region" aria-label="우편금지물품 및 손해배상 안내">
+            <p class="guide__lead">
+              우편금지 물품은 발송이 불가해요 <span class="guide__lead-sub">(우편법 제 17조 제1항 규정에 따라 우편금지 물품으로 고시한 물품)</span>
+            </p>
+            <ul class="guide__dash">
+              <li>폭발성 물질, 발화 및 가연성 물질, 인화성 물질</li>
+              <li>유독 또는 악취가스나 증기를 발하는 물질, 유독성 물질</li>
+              <li>강산류 및 강산화성 물질, 독약류 및 병균류</li>
+              <li>방사성 물질, 공안방해와 그 밖의 위험성의 물질</li>
+            </ul>
+            <p class="guide__lead">취급제한 품목은 접수가 거절될 수 있어요</p>
+            <ul class="guide__dash">
+              <li>현금, 유가증권, 귀금속 등 고가 물품 (안심소포 이용 권장)</li>
+              <li>살아있는 동물, 부패·변질 우려가 큰 물품</li>
+              <li>포장이 불완전하여 다른 우편물을 훼손할 우려가 있는 물품</li>
+            </ul>
+            <p class="guide__lead">손해배상 안내</p>
+            <ul class="guide__dash">
+              <li>망실·훼손 시 최대 50만원까지 실손해액을 배상해요 (안심소포는 신고가액 기준)</li>
+              <li>물품의 성질·결함 또는 불완전한 포장으로 인한 손해는 배상하지 않아요</li>
+            </ul>
+          </div>
+          <p class="field-error guide__error" id="agree-error" hidden></p>
+        </section>
+
+        <!-- 접수 신청 유의사항 -->
+        <section class="guide guide--notice" aria-labelledby="notice-title">
+          <div class="guide__head">
+            <h2 id="notice-title" class="guide__title">접수 신청 유의사항</h2>
+            <a class="guide__fee" href="#">우체국 방문접수소포 요금안내표</a>
+            <button
+              class="guide__toggle"
+              type="button"
+              aria-expanded="true"
+              aria-controls="notice-body"
+              aria-label="접수 신청 유의사항 접기"
+            >
+              <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="guide__body" id="notice-body">
+            <ul class="guide__list">
+              <li><strong>신청가능 시간 : 24시간 언제나 (연중무휴)</strong></li>
+              <li><strong>방문접수 시간 : 09:00 ~ 18:00 (우체국별 운영시간이 상이함) * 토요일, 공휴일은 방문접수 불가</strong></li>
+              <li>
+                <strong>방문절차 :</strong> 희망일(시) 방문접수를 원칙으로 하되, 방문접수소포 신청 물량이 많을 경우에는
+                희망일(시)보다 지연될 수 있음.
+              </li>
+              <li>5kg 80cm 이하의 소포일 경우 이륜차로 픽업하오니 정확한 규격으로 등록 바랍니다.(규격 오기재 시 희망방문일 픽업 불가)</li>
+              <li>
+                <strong>방문신청시간 :</strong> 천재지변 및 기상악화 등으로 우체국에서 방문접수(픽업)가 지연될 수 있으며,<br />
+                <strong>픽업 지연시 <em class="text-alert">우편고객센터(1588-1300)</em>로 연락주시기 바랍니다.</strong>
+              </li>
+              <li><strong>사전결제(카드결제)시 반드시 물품을 지정장소(문앞 등)에 두시고, 상자(왼쪽하단)에 수취인을 기재해주세요.</strong></li>
+              <li>
+                <strong class="text-info">&lt;분할접수 안내&gt;</strong><br />
+                분할 전 고중량 소포요금을 기준으로 3,000원 감액됩니다.<br />
+                * 분할접수 기본조건 : 동일 시간대, 동일 발송인, 동일 수취인이고, 분할한 소포 1개의 무게는 각각10kg을 초과,
+                합산무게는 30kg이하, 소포 1개의 크기는 각각 120cm이하 일 것<br />
+                ☞ 물품정보- 중량 선택 후 <strong class="text-info">□분할접수</strong> 체크 후 중량, 크기 입력하세요.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 진행 단계 -->
+        <ol class="stepper" aria-label="예약 진행 단계">
+          <li class="stepper__item is-current" aria-current="step"><span class="stepper__num">1</span><span class="visually-hidden">보내는 분</span></li>
+          <li class="stepper__item"><span class="stepper__num">2</span><span class="visually-hidden">받는 분</span></li>
+          <li class="stepper__item"><span class="stepper__num">3</span><span class="visually-hidden">물품 정보</span></li>
+          <li class="stepper__item"><span class="stepper__num">4</span><span class="visually-hidden">방문 일시</span></li>
+          <li class="stepper__item"><span class="stepper__num">5</span><span class="visually-hidden">접수 확인</span></li>
+        </ol>
+
+        <!-- 01 보내는 분 -->
+        <section class="step is-active" data-step="1" aria-labelledby="step1-title">
+          <h2 class="step__title" id="step1-title" tabindex="-1">01 보내는 분</h2>
+          <div class="step__fields">
+            <div class="field">
+              <label class="field__label is-required" for="s-name">이름</label>
+              <div class="field__control">
+                <input class="input input--short" id="s-name" name="senderName" type="text" autocomplete="name" required />
+              </div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="s-addr-label">
+              <span class="field__label is-required" id="s-addr-label">주소</span>
+              <div class="field__control address" data-address>
+                <div class="address__row">
+                  <label class="visually-hidden" for="s-zip">우편번호</label>
+                  <input class="input input--short" id="s-zip" name="senderZip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="우편번호" required />
+                  <button class="button-sub" type="button" data-address-search>주소찾기</button>
+                  <label class="chip">
+                    <input type="checkbox" data-no-detail /> 상세주소 없음
+                  </label>
+                </div>
+                <label class="visually-hidden" for="s-addr1">기본주소</label>
+                <input class="input" id="s-addr1" name="senderAddress1" type="text" autocomplete="address-line1" placeholder="기본주소" required />
+                <label class="visually-hidden" for="s-addr2">상세주소</label>
+                <input class="input" id="s-addr2" name="senderAddress2" type="text" autocomplete="address-line2" placeholder="상세주소" required data-detail />
+              </div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="s-tel-label">
+              <span class="field__label is-required" id="s-tel-label">연락처</span>
+              <div class="field__control">
+                <div class="phone" data-phone data-required>
+                  <span class="phone__label" id="s-mobile-label">휴대전화</span>
+                  <input class="input" name="senderMobile1" type="text" inputmode="numeric" maxlength="3" aria-label="휴대전화 앞자리" autocomplete="tel-area-code" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="senderMobile2" type="text" inputmode="numeric" maxlength="4" aria-label="휴대전화 가운데자리" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="senderMobile3" type="text" inputmode="numeric" maxlength="4" aria-label="휴대전화 끝자리" />
+                </div>
+                <div class="phone" data-phone>
+                  <span class="phone__label">일반전화</span>
+                  <input class="input" name="senderTel1" type="text" inputmode="numeric" maxlength="4" aria-label="일반전화 지역번호" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="senderTel2" type="text" inputmode="numeric" maxlength="4" aria-label="일반전화 가운데자리" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="senderTel3" type="text" inputmode="numeric" maxlength="4" aria-label="일반전화 끝자리" />
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="s-email">이메일</label>
+              <div class="field__control">
+                <input class="input" id="s-email" name="senderEmail" type="email" autocomplete="email" aria-describedby="s-email-hint" />
+                <p class="field__hint" id="s-email-hint">이메일을 입력하시면 접수확인서를 이메일로 보내드립니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 받는 분 -->
+        <section class="step" data-step="2" aria-labelledby="step2-title" hidden>
+          <h2 class="step__title" id="step2-title" tabindex="-1">02 받는 분</h2>
+          <div class="step__fields">
+            <div class="field">
+              <label class="field__label is-required" for="r-name">이름</label>
+              <div class="field__control">
+                <input class="input input--short" id="r-name" name="receiverName" type="text" required />
+              </div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="r-addr-label">
+              <span class="field__label is-required" id="r-addr-label">주소</span>
+              <div class="field__control address" data-address>
+                <div class="address__row">
+                  <label class="visually-hidden" for="r-zip">우편번호</label>
+                  <input class="input input--short" id="r-zip" name="receiverZip" type="text" inputmode="numeric" maxlength="5" placeholder="우편번호" required />
+                  <button class="button-sub" type="button" data-address-search>주소찾기</button>
+                  <label class="chip">
+                    <input type="checkbox" data-no-detail /> 상세주소 없음
+                  </label>
+                </div>
+                <label class="visually-hidden" for="r-addr1">기본주소</label>
+                <input class="input" id="r-addr1" name="receiverAddress1" type="text" placeholder="기본주소" required />
+                <label class="visually-hidden" for="r-addr2">상세주소</label>
+                <input class="input" id="r-addr2" name="receiverAddress2" type="text" placeholder="상세주소" required data-detail />
+              </div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="r-tel-label">
+              <span class="field__label is-required" id="r-tel-label">연락처</span>
+              <div class="field__control">
+                <div class="phone" data-phone data-required>
+                  <span class="phone__label">휴대전화</span>
+                  <input class="input" name="receiverMobile1" type="text" inputmode="numeric" maxlength="3" aria-label="휴대전화 앞자리" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="receiverMobile2" type="text" inputmode="numeric" maxlength="4" aria-label="휴대전화 가운데자리" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="receiverMobile3" type="text" inputmode="numeric" maxlength="4" aria-label="휴대전화 끝자리" />
+                </div>
+                <div class="phone" data-phone>
+                  <span class="phone__label">일반전화</span>
+                  <input class="input" name="receiverTel1" type="text" inputmode="numeric" maxlength="4" aria-label="일반전화 지역번호" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="receiverTel2" type="text" inputmode="numeric" maxlength="4" aria-label="일반전화 가운데자리" />
+                  <span class="phone__dash" aria-hidden="true">-</span>
+                  <input class="input" name="receiverTel3" type="text" inputmode="numeric" maxlength="4" aria-label="일반전화 끝자리" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 물품 정보 -->
+        <section class="step" data-step="3" aria-labelledby="step3-title" hidden>
+          <h2 class="step__title" id="step3-title" tabindex="-1">03 물품 정보</h2>
+          <div class="step__fields">
+            <div class="field">
+              <label class="field__label is-required" for="item-type">물품 종류</label>
+              <div class="field__control">
+                <select class="input input--select" id="item-type" name="itemType" required>
+                  <option value="">선택해주세요</option>
+                  <option>의류·잡화</option>
+                  <option>서적·문서</option>
+                  <option>식품 (신선식품 제외)</option>
+                  <option>전자제품</option>
+                  <option>생활용품</option>
+                  <option>기타</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label is-required" for="item-weight">중량</label>
+              <div class="field__control">
+                <div class="inline-group">
+                  <select class="input input--select" id="item-weight" name="itemWeight" required>
+                    <option value="">선택해주세요</option>
+                    <option value="2">2kg 이하</option>
+                    <option value="5">5kg 이하</option>
+                    <option value="10">10kg 이하</option>
+                    <option value="20">20kg 이하</option>
+                    <option value="30">30kg 이하</option>
+                  </select>
+                  <label class="chip">
+                    <input type="checkbox" name="split" /> 분할접수
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label is-required" for="item-size">크기</label>
+              <div class="field__control">
+                <select class="input input--select" id="item-size" name="itemSize" required aria-describedby="item-size-hint">
+                  <option value="">선택해주세요</option>
+                  <option value="60">60cm 이하</option>
+                  <option value="80">80cm 이하</option>
+                  <option value="100">100cm 이하</option>
+                  <option value="120">120cm 이하</option>
+                  <option value="160">160cm 이하</option>
+                </select>
+                <p class="field__hint" id="item-size-hint">가로·세로·높이 세 변의 합을 기준으로 선택해주세요.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="item-price">물품 가액</label>
+              <div class="field__control">
+                <div class="inline-group">
+                  <input class="input input--short" id="item-price" name="itemPrice" type="text" inputmode="numeric" />
+                  <span>만원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 방문 일시 -->
+        <section class="step" data-step="4" aria-labelledby="step4-title" hidden>
+          <h2 class="step__title" id="step4-title" tabindex="-1">04 방문 일시</h2>
+          <div class="step__fields">
+            <div class="field">
+              <label class="field__label is-required" for="visit-date">방문 희망일</label>
+              <div class="field__control">
+                <input class="input input--short" id="visit-date" name="visitDate" type="date" required aria-describedby="visit-date-hint" />
+                <p class="field__hint" id="visit-date-hint">토요일·일요일·공휴일은 방문접수가 불가해요.</p>
+              </div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="pickup-label">
+              <span class="field__label is-required" id="pickup-label">물품 위치</span>
+              <div class="field__control">
+                <div class="radio-group" data-radio-group>
+                  <label class="chip"><input type="radio" name="pickupPlace" value="문 앞" required /> 문 앞</label>
+                  <label class="chip"><input type="radio" name="pickupPlace" value="경비실" /> 경비실</label>
+                  <label class="chip"><input type="radio" name="pickupPlace" value="직접 전달" /> 직접 전달</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" role="group" aria-labelledby="pay-label">
+              <span class="field__label is-required" id="pay-label">결제 방법</span>
+              <div class="field__control">
+                <div class="radio-group" data-radio-group>
+                  <label class="chip"><input type="radio" name="payment" value="방문 시 결제" required /> 방문 시 결제</label>
+                  <label class="chip"><input type="radio" name="payment" value="사전결제 (카드)" /> 사전결제 (카드)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="visit-memo">요청사항</label>
+              <div class="field__control">
+                <textarea class="input input--textarea" id="visit-memo" name="visitMemo" rows="3" maxlength="100"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 접수 확인 -->
+        <section class="step" data-step="5" aria-labelledby="step5-title" hidden>
+          <h2 class="step__title" id="step5-title" tabindex="-1">05 접수 확인</h2>
+          <dl class="summary" data-summary></dl>
+          <div class="complete" data-complete role="status" hidden>
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <p><strong>방문접수 예약이 신청되었어요.</strong></p>
+            <p>포트폴리오용 데모 화면이라 실제로 접수되지는 않아요.</p>
+            <a class="button-primary" href="./index.html">메인으로</a>
+          </div>
+        </section>
+
+        <div class="step-actions">
+          <button class="button-next button-next--prev" type="button" data-prev hidden>이전</button>
+          <button class="button-next" type="button" data-next>다음</button>
+          <button class="button-next button-next--submit" type="submit" data-submit hidden>접수하기</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="site-footer site-footer--sub">
+      <div class="container site-footer__inner">
+        <div class="site-footer__info">
+          <nav class="policy-links" aria-label="정책 및 이용 안내">
+            <a href="#about">인터넷우체국소개</a>
+            <a href="#guide">전국 우체국 이용안내</a>
+            <a href="#terms">이용약관</a>
+            <a href="#privacy"><strong>개인정보처리방침</strong></a>
+            <a href="#accessibility">웹접근성정책</a>
+          </nav>
+          <address class="site-footer__address">
+            <strong>대표전화: 1588-1300</strong> (발신자부담, 평일 09시~18시)
+            <span class="site-footer__sep">|</span><br class="br-mobile" />
+            <strong>해외이용 82-42-609-4295</strong> (평일 09시~18시)
+          </address>
+          <p class="site-footer__copyright">Copyright(c) 2026. ePOST all rights reserved.</p>
+        </div>
+
+        <div class="site-footer__aside">
+          <div class="related-site">
+            <label class="visually-hidden" for="related-site">관련 사이트</label>
+            <div class="related-site__select">
+              <select id="related-site">
+                <option value="https://www.koreapost.go.kr/">우체국</option>
+                <option value="https://mall.epost.go.kr/">우체국쇼핑</option>
+                <option value="https://www.epostbank.go.kr/">우체국예금</option>
+              </select>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </div>
+            <button id="related-site-go" class="related-site__go" type="button">
+              이동<span class="visually-hidden"> (새 창)</span>
+            </button>
+          </div>
+          <div class="certifications">
+            <img src="images/f_img01.png" alt="ISMS-P 인증" width="50" height="50" />
+            <img src="images/f_img02.png" alt="웹 보안 인증" width="100" height="50" />
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 모바일 하단 탭바 -->
+    <nav class="tab-bar" aria-label="모바일 메뉴">
+      <a class="tab-bar__item" href="./index.html">
+        <i class="fa-solid fa-house" aria-hidden="true"></i><span>우체국 홈</span>
+      </a>
+      <button class="tab-bar__item" type="button" aria-controls="gnb" aria-expanded="false" data-menu-toggle>
+        <i class="fa-solid fa-bars" aria-hidden="true"></i><span>카테고리</span>
+      </button>
+      <a class="tab-bar__item" href="./index.html#favorites">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i><span>즐겨찾기</span>
+      </a>
+      <a class="tab-bar__item" href="#">
+        <i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>내 우편함</span>
+      </a>
+    </nav>
+    <div class="menu-backdrop" data-menu-close hidden></div>
+  </body>
+</html>

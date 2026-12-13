@@ -1520,6 +1520,21 @@ body.is-menu-open .menu-backdrop {
     margin: 0 6px;
   }
 
+  /* 피그마처럼 '이용약관' 뒤에서 줄바꿈 (줄 앞에 '|'가 남지 않게) */
+  .policy-links::before {
+    content: "";
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .policy-links a:nth-child(n + 4) {
+    order: 2;
+  }
+
+  .policy-links a:nth-child(4)::before {
+    content: none;
+  }
+
   .site-footer__copyright {
     order: 3;
     font-size: 11px;
