@@ -1,8 +1,12 @@
 <!doctype html>
-<html>
+<html lang="ko">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="우체국택배 메인 페이지 — 운송장 조회, 방문·현장 접수, 우체국 찾기와 이벤트·공지를 한곳에서."
+    />
     <title>인터넷우체국</title>
     <link
       rel="stylesheet"
@@ -19,408 +23,368 @@
     <script src="script/main.js" defer></script>
   </head>
   <body>
-    <div class="page-background" aria-hidden="true">
-      <div class="page-background__header"></div>
-      <div class="page-background__main"></div>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+
+    <!-- 서비스 전환 탭 (택배 / 쇼핑) -->
+    <div class="service-tabs">
+      <nav class="container service-tabs__inner" aria-label="우체국 서비스 전환">
+        <a class="service-tabs__link is-active" href="./index.html" aria-current="page">우체국택배</a>
+        <a class="service-tabs__link" href="#">우체국쇼핑</a>
+      </nav>
     </div>
-    <div class="div-wrapper">
-      <header class="site-header semantic-layout">
-        <a class="element-2" href="./index.html" aria-label="인터넷우체국 홈">
-          <img src="images/logo_post.png" alt="인터넷우체국" />
+
+    <div class="page-top">
+      <header class="site-header container">
+        <a class="site-header__logo" href="./index.html">
+          <img src="images/logo_post.png" alt="우체국 택배" width="206" height="71" />
         </a>
-        <nav class="frame" aria-label="우체국 주요 서비스">
-          <span class="div" aria-hidden="true"></span>
-          <a class="text-wrapper" href="#">우체국쇼핑</a>
-          <a class="text-wrapper-2" href="./index.html">우체국택배</a>
+
+        <nav class="utility-nav" aria-label="사용자 메뉴">
+          <a class="pill-button" href="#login">로그인</a>
+          <a class="pill-button" href="#signup">회원가입</a>
+          <a class="pill-button" href="#english" lang="en">English</a>
         </nav>
-        <nav class="primary-navigation" aria-label="주 메뉴">
-          <ul class="gnb-list">
-            <li class="gnb-item">
-              <a class="frame-2" href="#"
-                ><span class="text-wrapper-3">접수</span></a
-              >
-              <ul class="submenu">
+
+        <a class="site-header__account" href="#login" aria-label="로그인">
+          <i class="fa-regular fa-user" aria-hidden="true"></i>
+        </a>
+
+        <p class="site-header__slogan">신속하고 정확한<br />대한민국 대표서비스</p>
+
+        <nav class="gnb" id="gnb" aria-label="주 메뉴">
+          <div class="gnb__panel-head">
+            <strong>전체 메뉴</strong>
+            <button class="gnb__close" type="button" aria-label="전체 메뉴 닫기" data-menu-close>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <ul class="gnb__list">
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">접수</a>
+              <ul class="gnb__submenu">
                 <li><a href="#">택배예약</a></li>
                 <li><a href="#">우편보내기</a></li>
                 <li><a href="#">해외보내기(EMS)</a></li>
                 <li><a href="#">간편/대량접수</a></li>
               </ul>
             </li>
-            <li class="gnb-item">
-              <a class="frame-3" href="#"
-                ><span class="text-wrapper-4">조회</span></a
-              >
-              <ul class="submenu">
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">조회</a>
+              <ul class="gnb__submenu">
                 <li><a href="#">배송조회</a></li>
                 <li><a href="#">내 우편함</a></li>
                 <li><a href="#">우체국 찾기</a></li>
                 <li><a href="#">요금/시간</a></li>
               </ul>
             </li>
-            <li class="gnb-item">
-              <a class="frame-4" href="#"
-                ><span class="text-wrapper-4">민원</span></a
-              >
-              <ul class="submenu">
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">민원</a>
+              <ul class="gnb__submenu">
                 <li><a href="#">내용증명</a></li>
                 <li><a href="#">주소지 이전</a></li>
                 <li><a href="#">행정 민원</a></li>
                 <li><a href="#">증명서 발급</a></li>
               </ul>
             </li>
-            <li class="gnb-item">
-              <a class="frame-5" href="#"
-                ><span class="text-wrapper-4">라이프</span></a
-              >
-              <ul class="submenu">
+            <li class="gnb__item">
+              <a class="gnb__link" href="#">라이프</a>
+              <ul class="gnb__submenu">
                 <li><a href="#">알뜰폰</a></li>
                 <li><a href="#">골드바</a></li>
                 <li><a href="#">기념우표</a></li>
                 <li><a href="#">나만의 선물</a></li>
               </ul>
             </li>
-            <li class="gnb-item gnb-item-mailbox">
-              <a class="frame-6" href="#">
-                <span class="text-wrapper-4">내 우편함</span>
-                <span class="famicons-person"
-                  ><i class="vector fa-solid fa-user" aria-hidden="true"></i
-                ></span>
-              </a>
-            </li>
           </ul>
         </nav>
-        <nav
-          class="utility-navigation semantic-layout"
-          aria-label="사용자 메뉴"
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="전체 메뉴 열기"
+          aria-controls="gnb"
+          aria-expanded="false"
+          data-menu-toggle
         >
-          <a class="frame-8" href="#notices"
-            ><span class="text-wrapper-6">공지사항</span></a
-          >
-          <a class="view" href="#login"
-            ><span class="text-wrapper-21">로그인</span></a
-          >
-          <a class="view-2" href="#signup"
-            ><span class="text-wrapper-22">회원가입</span></a
-          >
-          <a class="view-3" href="#english"
-            ><span class="text-wrapper-21">English</span></a
-          >
-        </nav>
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <a class="mailbox-link" href="#">
+          <span>내 우편함</span>
+          <span class="mailbox-link__icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+        </a>
       </header>
 
-      <main class="site-main semantic-layout">
-        <div class="rectangle" aria-hidden="true"></div>
-        <section
-          class="tracking-section semantic-layout"
-          aria-labelledby="tracking-title"
-        >
-          <h1 id="tracking-title" class="frame-10">
-            <span class="text-wrapper-8"
-              >신속하고 정확한<br />대한민국 대표서비스</span
-            >
-          </h1>
-          <form class="frame-9" action="#" method="get" role="search">
-            <label class="visually-hidden" for="tracking-number"
-              >운송장번호</label
-            >
+      <main id="main" class="main container">
+        <h1 class="visually-hidden">우체국택배</h1>
+
+        <div class="main__left">
+          <form class="tracking-form" action="#" method="get" role="search">
+            <label class="visually-hidden" for="tracking-number">운송장번호</label>
             <input
               id="tracking-number"
-              class="text-wrapper-7"
+              class="tracking-form__input"
               name="trackingNumber"
               type="search"
+              inputmode="numeric"
+              autocomplete="off"
               placeholder="운송장번호를 입력해주세요."
             />
-            <button class="vector-wrapper" type="submit" aria-label="배송 조회">
-              <i
-                class="vector-2 fa-solid fa-magnifying-glass"
-                aria-hidden="true"
-              ></i>
+            <button class="tracking-form__submit" type="submit" aria-label="배송 조회">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             </button>
           </form>
-        </section>
 
-        <section
-          class="service-navigation semantic-layout"
-          aria-label="우편 서비스 바로가기"
-        >
-          <button class="view-4" type="button">
-            <div class="text-wrapper-23">현장접수</div>
-            <p class="div-3">
-              <span class="text-wrapper-24">우체국</span>
-              <span class="text-wrapper-25">에서<br />보낼게요</span>
-            </p>
-            <div class="ri-truck-fill-wrapper">
-              <div class="ri-truck-fill">
-                <div class="ion-gift">
-                  <i class="vector-5 fa-solid fa-gift" aria-hidden="true"></i>
-                </div>
-              </div>
-            </div>
-          </button>
-          <button class="view-5" type="button">
-            <div class="house-fill">
-              <i class="vector-7 fa-solid fa-house" aria-hidden="true"></i>
-            </div>
-            <div class="text-wrapper-26">방문접수</div>
-            <p class="div-4">
-              <span class="text-wrapper-25">직접 </span>
-              <span class="text-wrapper-24">가지러<br />와주세요</span>
-            </p>
-          </button>
-          <button class="view-6" type="button">
-            <div class="text-wrapper-27">우체국 찾기</div>
-            <div class="img-wrapper">
-              <i
-                class="vector-8 fa-solid fa-location-dot"
-                aria-hidden="true"
-              ></i>
-            </div>
-          </button>
-          <button class="view-7" type="button">
-            <div class="EMS">해외보내기<br />EMS</div>
-            <div class="img-wrapper">
-              <i class="vector-8 fa-solid fa-plane" aria-hidden="true"></i>
-            </div>
-          </button>
-          <button class="view-8" type="button">
-            <div class="text-wrapper-28">간편사전접수</div>
-            <div class="material-symbols">
-              <i
-                class="fa-solid fa-envelope-circle-check"
-                aria-hidden="true"
-              ></i>
-            </div>
-          </button>
-          <button class="view-9" type="button">
-            <div class="text-wrapper-29">택배 이용안내</div>
-            <div class="fluent-box-filled">
-              <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
-            </div>
-          </button>
-        </section>
+          <section class="service-cards" aria-label="택배 접수">
+            <a class="service-card" href="#">
+              <span class="service-card__eyebrow">현장접수</span>
+              <span class="service-card__title"><em>우체국</em>에서<br />보낼게요</span>
+              <i class="service-card__icon fa-solid fa-gift" aria-hidden="true"></i>
+            </a>
+            <a class="service-card" href="#">
+              <span class="service-card__eyebrow">방문접수</span>
+              <span class="service-card__title">직접 <em>가지러</em><br />와주세요</span>
+              <i class="service-card__icon fa-solid fa-house" aria-hidden="true"></i>
+            </a>
+          </section>
 
-        <section class="personal-shortcuts" aria-labelledby="shortcuts-title">
-          <h2 id="shortcuts-title" class="personal-shortcuts__title">즐겨찾기</h2>
-          <button
-            class="personal-shortcuts__setting"
-            type="button"
-            aria-label="즐겨찾기 설정"
-          >
-            <i class="fa-solid fa-gear" aria-hidden="true"></i>
-          </button>
-          <div class="personal-shortcuts__list">
-            <button class="shortcut" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-address-book" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">주소록</span>
+          <section class="quick-links" aria-label="우편 서비스 바로가기">
+            <a class="quick-link" href="#">
+              <span class="quick-link__label">우체국 찾기</span>
+              <i class="quick-link__icon fa-solid fa-location-dot" aria-hidden="true"></i>
+            </a>
+            <a class="quick-link" href="#">
+              <span class="quick-link__label">해외보내기<span class="quick-link__extra"><br />EMS</span></span>
+              <i class="quick-link__icon fa-solid fa-plane" aria-hidden="true"></i>
+            </a>
+            <a class="quick-link" href="#">
+              <span class="quick-link__label">간편사전접수</span>
+              <i class="quick-link__icon fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            </a>
+            <a class="quick-link" href="#">
+              <span class="quick-link__label">택배 이용안내</span>
+              <i class="quick-link__icon fa-solid fa-box" aria-hidden="true"></i>
+            </a>
+          </section>
+        </div>
+
+        <section class="banner" aria-roledescription="carousel" aria-label="진행 중인 이벤트">
+          <div class="banner__track">
+            <div class="banner__slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+              <picture>
+                <source media="(max-width: 767px)" srcset="images/slide_m01.png" />
+                <source media="(max-width: 1279px)" srcset="images/slide_t01.png" />
+                <img
+                  src="images/slide_d01.png"
+                  alt="봄이 왔다, 혜택이 왔나봄 — 4월 1일부터 5월 31일까지 우체국 창구 접수 EMS 프리미엄 비서류 통당 5천원 할인"
+                />
+              </picture>
+            </div>
+            <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+              <picture>
+                <source media="(max-width: 767px)" srcset="images/slide_m02.png" />
+                <source media="(max-width: 1279px)" srcset="images/slide_t02.png" />
+                <img
+                  src="images/slide_d02.png"
+                  alt="우체국x새도약기금 통신비 지원 사업 — 알뜰폰 통신비 요금 지원, 예산 소진 시 조기 종료"
+                />
+              </picture>
+            </div>
+            <div class="banner__slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+              <picture>
+                <source media="(max-width: 767px)" srcset="images/slide_m03.png" />
+                <source media="(max-width: 1279px)" srcset="images/slide_t03.png" />
+                <img
+                  src="images/slide_d03.png"
+                  alt="2026 한국소비자평가 최고의 브랜드 2년 연속 선정 — 우체국 잇다뱅킹, 모바일 금융앱 부문"
+                />
+              </picture>
+            </div>
+          </div>
+          <div class="banner__controls">
+            <button class="banner__toggle" type="button" aria-label="자동 넘김 정지" data-banner-toggle>
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
             </button>
-            <button class="shortcut" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">내 우편함</span>
-            </button>
-            <button class="shortcut" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">증명서발급</span>
-            </button>
-            <button class="shortcut" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-stamp" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">출석체크</span>
-            </button>
-            <button class="shortcut" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-globe" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">EMS 조회</span>
-            </button>
-            <button class="shortcut shortcut--add" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">추가하기</span>
-            </button>
-            <button class="shortcut shortcut--add" type="button">
-              <span class="shortcut__icon">
-                <i class="fa-solid fa-plus" aria-hidden="true"></i>
-              </span>
-              <span class="shortcut__label">추가하기</span>
-            </button>
+            <div class="banner__dots">
+              <button class="banner__dot is-active" type="button" aria-label="1번 배너 보기" aria-current="true"></button>
+              <button class="banner__dot" type="button" aria-label="2번 배너 보기" aria-current="false"></button>
+              <button class="banner__dot" type="button" aria-label="3번 배너 보기" aria-current="false"></button>
+            </div>
           </div>
         </section>
 
-        <section class="view-wrapper" aria-label="진행 중인 이벤트">
-          <div class="element-wrapper">
-            <article class="element-3">
-              <img
-                class="rectangle-11 banner-slide is-active"
-                src="images/slide_d01.png"
-                alt="봄맞이 EMS 프리미엄 할인 이벤트"
-              />
-              <img
-                class="rectangle-11 banner-slide"
-                src="images/slide_d02.png"
-                alt="우체국 진행 이벤트 안내"
-              />
-              <img
-                class="rectangle-11 banner-slide"
-                src="images/slide_d03.png"
-                alt="우체국 주요 서비스 안내"
-              />
-              <div class="banner-indicators" aria-label="배너 슬라이드 선택">
-                <button
-                  class="banner-indicator is-active"
-                  type="button"
-                  aria-label="첫 번째 배너 보기"
-                  aria-current="true"
-                ></button>
-                <button
-                  class="banner-indicator"
-                  type="button"
-                  aria-label="두 번째 배너 보기"
-                  aria-current="false"
-                ></button>
-                <button
-                  class="banner-indicator"
-                  type="button"
-                  aria-label="세 번째 배너 보기"
-                  aria-current="false"
-                ></button>
-              </div>
-            </article>
-          </div>
+        <section class="card favorites" id="favorites" aria-labelledby="favorites-title">
+          <h2 id="favorites-title" class="card__title">즐겨찾기</h2>
+          <ul class="favorites__list">
+            <li>
+              <a class="shortcut" href="#">
+                <span class="shortcut__icon"><i class="fa-solid fa-address-book" aria-hidden="true"></i></span>
+                <span class="shortcut__label">주소록</span>
+              </a>
+            </li>
+            <li>
+              <a class="shortcut" href="#">
+                <span class="shortcut__icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                <span class="shortcut__label">내 우편함</span>
+              </a>
+            </li>
+            <li>
+              <a class="shortcut" href="#">
+                <span class="shortcut__icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+                <span class="shortcut__label">증명서발급</span>
+              </a>
+            </li>
+            <li>
+              <a class="shortcut" href="#">
+                <span class="shortcut__icon"><i class="fa-solid fa-stamp" aria-hidden="true"></i></span>
+                <span class="shortcut__label">출석체크</span>
+              </a>
+            </li>
+            <li>
+              <a class="shortcut" href="#">
+                <span class="shortcut__icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+                <span class="shortcut__label">EMS 조회</span>
+              </a>
+            </li>
+            <li>
+              <button class="shortcut shortcut--add" type="button">
+                <span class="shortcut__icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                <span class="shortcut__label">추가하기</span>
+              </button>
+            </li>
+            <li>
+              <button class="shortcut shortcut--add" type="button">
+                <span class="shortcut__icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                <span class="shortcut__label">추가하기</span>
+              </button>
+            </li>
+            <li>
+              <button class="shortcut shortcut--setting" type="button" aria-label="즐겨찾기 설정">
+                <span class="shortcut__icon"><i class="fa-solid fa-gear" aria-hidden="true"></i></span>
+              </button>
+            </li>
+          </ul>
         </section>
 
-        <section
-          id="notices"
-          class="notice-section semantic-layout"
-          aria-label="공지사항"
-        >
-          <div class="rectangle-2" aria-hidden="true"></div>
-          <div class="rectangle-3" aria-hidden="true"></div>
-          <ul class="notice-list">
-            <li class="notice-item notice-item-important">
+        <section class="card notice" id="notices" aria-labelledby="notice-title">
+          <h2 id="notice-title" class="card__title">공지사항</h2>
+          <a class="notice__more" href="#" aria-label="공지사항 더보기">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+          <ul class="notice__list">
+            <li class="notice__item">
               <a href="#">
-                <span class="notice-title"
-                  ><strong>필독</strong> | 우체국 사칭 이메일 주의 안내</span
-                >
+                <span class="notice__title"><strong>필독</strong> | 우체국 사칭 이메일 주의 안내</span>
                 <time datetime="2026-03-04">2026.03.04</time>
               </a>
             </li>
-            <li class="notice-item">
+            <li class="notice__item notice__item--extra">
               <a href="#">
-                <span class="notice-title">EMS프리미엄 제휴업체 변경 안내</span>
+                <span class="notice__title">내용증명 신규 서비스 안내</span>
+                <time datetime="2026-03-24">2026.03.24</time>
+              </a>
+            </li>
+            <li class="notice__item">
+              <a href="#">
+                <span class="notice__title">EMS프리미엄 제휴업체 변경 안내</span>
                 <time datetime="2026-03-17">2026.03.17</time>
               </a>
             </li>
-            <li class="notice-item">
+            <li class="notice__item">
               <a href="#">
-                <span class="notice-title"
-                  >2026년도 우체국쇼핑 특산물 신규...</span
-                >
+                <span class="notice__title">2026년도 우체국쇼핑 특산물 신규 입점 안내</span>
                 <time datetime="2026-03-06">2026.03.06</time>
               </a>
             </li>
           </ul>
-          <button
-            class="notice-more-button"
-            type="button"
-            aria-label="공지사항 더보기"
-          >
-            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          </button>
         </section>
       </main>
-
-      <footer class="site-footer semantic-layout">
-        <div class="rectangle-4" aria-hidden="true"></div>
-        <nav class="div-2" aria-label="정책 및 이용 안내">
-          <a href="#about">인터넷우체국소개</a> |
-          <a href="#guide">전국 우체국 이용안내</a> |
-          <a href="#terms">이용약관</a> |
-          <a class="text-wrapper-17" href="#privacy">개인정보처리방침</a> |
-          <a href="#accessibility">웹접근성정책</a>
-        </nav>
-        <address class="element">
-          <span class="text-wrapper-16"
-            >58323 전라남도 나주시 정보화길 1 (빛가람동)<br
-          /></span>
-          <span class="text-wrapper-17">대표전화: 1588-1300</span>
-          <span class="text-wrapper-16"> (발신자부담, 평일 09시~18시) | </span>
-          <span class="text-wrapper-17">해외이용 82-42-609-4295</span>
-          <span class="text-wrapper-16">
-            (평일 09시~18시)<br />사업자등록번호: 206-83-02050 (배다남) |
-            이메일: help@posa.or.kr</span
-          >
-        </address>
-        <p class="text-wrapper-15">
-          Copyright(c) 2016. ePOST all rights reserved.
-        </p>
-        <div class="rectangle-5" aria-hidden="true"></div>
-        <label class="visually-hidden" for="related-site">관련 사이트</label>
-        <select
-          id="related-site"
-          class="related-site-select"
-          aria-label="관련 사이트 선택"
-        >
-          <option value="#">우체국</option>
-          <option value="#">우체국쇼핑</option>
-          <option value="#">우체국예금</option>
-        </select>
-        <i
-          class="related-site-arrow fa-solid fa-chevron-down"
-          aria-hidden="true"
-        ></i>
-        <button id="related-site-go" class="frame-11" type="button">
-          <span class="text-wrapper-18">이동</span>
-        </button>
-        <img
-          class="rectangle-6"
-          src="images/footer_QRcode.png"
-          alt="우체국 모바일 앱 설치 QR 코드"
-        />
-        <img
-          class="image-3"
-          src="images/f_img03.png"
-          alt="Google Play에서 우체국 앱 다운로드"
-        />
-        <div class="text-wrapper-20">우체국</div>
-        <p class="text-wrapper-19">
-          모바일 앱 설치하고<br />더 편리하게 이용하세요.
-        </p>
-        <div class="footer-certifications" role="group" aria-label="인증 마크">
-          <img class="image" src="images/f_img01.png" alt="ISMS-P 인증" />
-          <img class="image-2" src="images/f_img02.png" alt="웹 보안 인증" />
-        </div>
-        <nav class="frame-12" aria-label="우체국 관련 사이트">
-          <a
-            href="https://www.epost.go.kr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src="images/f_logo_post.png" alt="인터넷우체국 새 창 열기" />
-          </a>
-          <a
-            href="https://mall.epost.go.kr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src="images/f_logo_shop.png" alt="우체국쇼핑 새 창 열기" />
-          </a>
-          <a
-            href="https://www.epostbank.go.kr/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src="images/f_logo_bank.png" alt="우체국예금 새 창 열기" />
-          </a>
-        </nav>
-      </footer>
     </div>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__info">
+          <nav class="family-logos" aria-label="우체국 관련 사이트">
+            <a href="https://www.epost.go.kr/" target="_blank" rel="noopener noreferrer">
+              <img src="images/f_logo_post.png" alt="우체국 택배 (새 창)" width="95" height="32" />
+            </a>
+            <a href="https://mall.epost.go.kr/" target="_blank" rel="noopener noreferrer">
+              <img src="images/f_logo_shop.png" alt="우체국 쇼핑 (새 창)" width="93" height="32" />
+            </a>
+            <a href="https://www.epostbank.go.kr/" target="_blank" rel="noopener noreferrer">
+              <img src="images/f_logo_bank.png" alt="우체국 예금 (새 창)" width="87" height="32" />
+            </a>
+          </nav>
+          <address class="site-footer__address">
+            58323 전라남도 나주시 정보화길 1 (빛가람동)<br />
+            <strong>대표전화: 1588-1300</strong> (발신자부담, 평일 09시~18시)
+            <span class="site-footer__sep">|</span><br class="br-mobile" />
+            <strong>해외이용 82-42-609-4295</strong> (평일 09시~18시)<br />
+            <span class="site-footer__biz">사업자등록번호: 206-83-02050 (배다남) | 이메일: help@posa.or.kr</span>
+          </address>
+          <nav class="policy-links" aria-label="정책 및 이용 안내">
+            <a href="#about">인터넷우체국소개</a>
+            <a href="#guide">전국 우체국 이용안내</a>
+            <a href="#terms">이용약관</a>
+            <a href="#privacy"><strong>개인정보처리방침</strong></a>
+            <a href="#accessibility">웹접근성정책</a>
+          </nav>
+          <p class="site-footer__copyright">Copyright(c) 2026. ePOST all rights reserved.</p>
+        </div>
+
+        <div class="site-footer__aside">
+          <div class="related-site">
+            <label class="visually-hidden" for="related-site">관련 사이트</label>
+            <div class="related-site__select">
+              <select id="related-site">
+                <option value="https://www.koreapost.go.kr/">우체국</option>
+                <option value="https://mall.epost.go.kr/">우체국쇼핑</option>
+                <option value="https://www.epostbank.go.kr/">우체국예금</option>
+              </select>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </div>
+            <button id="related-site-go" class="related-site__go" type="button">
+              이동<span class="visually-hidden"> (새 창)</span>
+            </button>
+          </div>
+          <div class="app-download">
+            <img class="app-download__qr" src="images/footer_QRcode.png" alt="우체국 모바일 앱 설치 QR 코드" width="100" height="100" />
+            <div class="app-download__text">
+              <img src="images/f_img03.png" alt="Google Play" width="90" height="20" />
+              <strong>우체국</strong>
+              <p>모바일 앱 설치하고<br />더 편리하게 이용하세요.</p>
+            </div>
+          </div>
+          <div class="certifications">
+            <img src="images/f_img01.png" alt="ISMS-P 인증" width="50" height="50" />
+            <img src="images/f_img02.png" alt="웹 보안 인증" width="100" height="50" />
+          </div>
+        </div>
+      </div>
+      <a class="app-banner" href="#">앱 설치하기</a>
+    </footer>
+
+    <!-- 모바일 하단 탭바 -->
+    <nav class="tab-bar" aria-label="모바일 메뉴">
+      <a class="tab-bar__item is-active" href="./index.html" aria-current="page">
+        <i class="fa-solid fa-house" aria-hidden="true"></i><span>우체국 홈</span>
+      </a>
+      <button
+        class="tab-bar__item"
+        type="button"
+        aria-controls="gnb"
+        aria-expanded="false"
+        data-menu-toggle
+      >
+        <i class="fa-solid fa-bars" aria-hidden="true"></i><span>카테고리</span>
+      </button>
+      <a class="tab-bar__item" href="#favorites">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i><span>즐겨찾기</span>
+      </a>
+      <a class="tab-bar__item" href="#">
+        <i class="fa-solid fa-circle-user" aria-hidden="true"></i><span>내 우편함</span>
+      </a>
+    </nav>
+    <div class="menu-backdrop" data-menu-close hidden></div>
   </body>
 </html>
