@@ -114,12 +114,43 @@ menuToggles.forEach((button) => {
 menuClosers.forEach((el) => el.addEventListener("click", () => setMenu(false)));
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && document.body.classList.contains("is-menu-open")) {
+  if (!document.body.classList.contains("is-menu-open")) return;
+
+  if (event.key === "Escape") {
     setMenu(false);
+    return;
+  }
+
+  // 패널이 열린 동안 Tab 이동을 패널 안에서만 순환
+  if (event.key === "Tab" && gnb) {
+    const focusable = [...gnb.querySelectorAll("a[href], button:not([disabled])")].filter(
+      (el) => el.offsetParent !== null,
+    );
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (!gnb.contains(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 });
 
 // 데스크탑 폭으로 넓어지면 열린 패널 정리
 window.matchMedia("(min-width: 1280px)").addEventListener("change", (event) => {
   if (event.matches) setMenu(false);
+});
+
+/* ---------- 아직 없는 페이지로 가는 빈 링크 ---------- */
+// href="#" 을 누르면 페이지 맨 위로 튀는 것을 막음 (포트폴리오 범위 밖의 페이지)
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href="#"]');
+  if (link) event.preventDefault();
 });
