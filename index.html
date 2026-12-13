@@ -93,9 +93,6 @@
           class="utility-navigation semantic-layout"
           aria-label="사용자 메뉴"
         >
-          <h2 class="frame-7">
-            <span class="text-wrapper-5">즐겨찾기</span>
-          </h2>
           <a class="frame-8" href="#notices"
             ><span class="text-wrapper-6">공지사항</span></a
           >
@@ -202,85 +199,61 @@
           </button>
         </section>
 
-        <section
-          class="personal-shortcuts semantic-layout"
-          aria-label="커스텀 바로가기"
-        >
-          <button class="view-10" type="button">
-            <div class="frame-13">
-              <div class="div-5">
-                <i
-                  class="vector-10 fa-solid fa-address-book"
-                  aria-hidden="true"
-                ></i>
-              </div>
-            </div>
-            <p class="text-wrapper-30">주소록</p>
+        <section class="personal-shortcuts" aria-labelledby="shortcuts-title">
+          <h2 id="shortcuts-title" class="personal-shortcuts__title">즐겨찾기</h2>
+          <button
+            class="personal-shortcuts__setting"
+            type="button"
+            aria-label="즐겨찾기 설정"
+          >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
           </button>
-          <button class="view-11" type="button">
-            <div class="rectangle-7"></div>
-            <p class="text-wrapper-31">내 우편함</p>
-            <div class="fluent-box-filled-2">
-              <i class="vector-11 fa-solid fa-envelope" aria-hidden="true"></i>
-            </div>
-          </button>
-          <button class="view-12" type="button">
-            <div class="rectangle-8"></div>
-            <p class="text-wrapper-32">증명서발급</p>
-            <div class="oui-documents">
-              <i
-                class="vector-11 fa-solid fa-file-lines"
-                aria-hidden="true"
-              ></i>
-            </div>
-          </button>
-          <button class="view-13" type="button">
-            <div class="rectangle-9"></div>
-            <p class="text-wrapper-33">출석체크</p>
-            <div class="ion-gift-2">
-              <i class="fa-solid fa-stamp" aria-hidden="true"></i>
-            </div>
-          </button>
-          <button class="view-14" type="button">
-            <div class="rectangle-10"></div>
-            <p class="text-wrapper-34">EMS 조회</p>
-            <i class="vector-13 fa-solid fa-globe" aria-hidden="true"></i>
-          </button>
-          <button class="frame-wrapper" type="button">
-            <div class="frame-14">
-              <div class="frame-13">
-                <div class="div-5">
-                  <div class="group">
-                    <i
-                      class="vector-14 fa-solid fa-plus"
-                      aria-hidden="true"
-                    ></i>
-                  </div>
-                </div>
-              </div>
-              <p class="text-wrapper-35">추가하기</p>
-            </div>
-          </button>
-          <button class="view-15" type="button">
-            <div class="frame-14">
-              <div class="frame-13">
-                <div class="div-5">
-                  <div class="group-2">
-                    <i
-                      class="vector-14 fa-solid fa-plus"
-                      aria-hidden="true"
-                    ></i>
-                  </div>
-                </div>
-              </div>
-              <p class="text-wrapper-35">추가하기</p>
-            </div>
-          </button>
+          <div class="personal-shortcuts__list">
+            <button class="shortcut" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-address-book" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">주소록</span>
+            </button>
+            <button class="shortcut" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">내 우편함</span>
+            </button>
+            <button class="shortcut" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">증명서발급</span>
+            </button>
+            <button class="shortcut" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-stamp" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">출석체크</span>
+            </button>
+            <button class="shortcut" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-globe" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">EMS 조회</span>
+            </button>
+            <button class="shortcut shortcut--add" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">추가하기</span>
+            </button>
+            <button class="shortcut shortcut--add" type="button">
+              <span class="shortcut__icon">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              </span>
+              <span class="shortcut__label">추가하기</span>
+            </button>
+          </div>
         </section>
 
-        <button class="image-4" type="button" aria-label="설정 열기">
-          <i class="fa-solid fa-gear" aria-hidden="true"></i>
-        </button>
         <section class="view-wrapper" aria-label="진행 중인 이벤트">
           <div class="element-wrapper">
             <article class="element-3">

@@ -2804,3 +2804,183 @@ body::after {
   line-height: 30px;
   white-space: nowrap;
 }
+
+/* ==========================================================
+   Readability pass
+   - 작은 글씨(12~13px)를 최소 13~15px로 상향
+   - 낮은 대비 색상(placeholder, 카드 보조 라벨) 보정
+   - 즐겨찾기: 통일된 마크업 + flex 정렬로 간격 균등화
+   ========================================================== */
+
+/* 헤더 유틸 버튼 (로그인 / 회원가입 / English) */
+.div-wrapper .text-wrapper-21,
+.div-wrapper .text-wrapper-22 {
+  font-size: 15px;
+  line-height: 1;
+}
+
+/* GNB 서브메뉴 */
+.div-wrapper .submenu a {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* 운송장 검색 placeholder 대비 (#b9b9b9 → 4.5:1 이상) */
+.div-wrapper .frame-9 .text-wrapper-7::placeholder {
+  color: #857671;
+}
+
+/* 서비스 카드 보조 라벨 (현장접수 / 방문접수) 대비 */
+.div-wrapper .text-wrapper-23,
+.div-wrapper .text-wrapper-26 {
+  color: var(--color-text-muted);
+}
+
+/* ---------- 즐겨찾기 ---------- */
+.div-wrapper .personal-shortcuts {
+  position: absolute;
+  z-index: 2;
+  top: 829px;
+  left: 758px;
+  width: 500px;
+  height: 150px;
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.div-wrapper .personal-shortcuts__title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.div-wrapper .personal-shortcuts__setting {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 200ms ease;
+}
+
+.div-wrapper .personal-shortcuts__setting:hover,
+.div-wrapper .personal-shortcuts__setting:focus-visible {
+  background-color: var(--color-surface-soft);
+}
+
+.div-wrapper .personal-shortcuts__setting i {
+  font-size: 20px;
+}
+
+.div-wrapper .personal-shortcuts__list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.div-wrapper .shortcut {
+  width: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.div-wrapper .shortcut__icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-small);
+  box-shadow: 0 2px 6px rgba(86, 66, 61, 0.12);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.div-wrapper .shortcut__icon i {
+  font-size: 20px;
+}
+
+.div-wrapper .shortcut__label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.div-wrapper .shortcut--add .shortcut__icon {
+  background-color: transparent;
+  border: 1.5px dashed #f17020;
+  box-shadow: none;
+}
+
+.div-wrapper .shortcut--add .shortcut__icon i {
+  font-size: 16px;
+}
+
+.div-wrapper .shortcut--add .shortcut__label {
+  color: var(--color-text-muted);
+}
+
+.div-wrapper .shortcut:hover .shortcut__icon,
+.div-wrapper .shortcut:focus-visible .shortcut__icon {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.div-wrapper .shortcut:hover .shortcut__label,
+.div-wrapper .shortcut:focus-visible .shortcut__label {
+  color: var(--color-primary-strong);
+}
+
+/* ---------- 공지사항 ---------- */
+.div-wrapper .notice-list {
+  top: 886px;
+  gap: 2px;
+}
+
+.div-wrapper .notice-item a {
+  min-height: 26px;
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.div-wrapper .notice-item time {
+  font-size: 14px;
+}
+
+/* ---------- 배너 인디케이터: 복잡한 이미지 위에서도 보이도록 ---------- */
+.div-wrapper .element-3 {
+  width: 840px;
+  margin-right: 0;
+}
+
+.div-wrapper .banner-indicators {
+  bottom: 16px;
+  padding: 6px 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- 푸터 (13px → 14px) ---------- */
+.div-wrapper .element,
+.div-wrapper .div-2,
+.div-wrapper .text-wrapper-15,
+.div-wrapper .text-wrapper-19,
+.div-wrapper .text-wrapper-20,
+.div-wrapper .text-wrapper-18,
+.div-wrapper .related-site-select {
+  font-size: 14px;
+}
